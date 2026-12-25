@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   unpack-project:
-    if: github.event.head_commit.message != 'Import restaurant website archive [skip ci]'
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[site-built]')
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -24,8 +24,8 @@ jobs:
         run: |
           ARCHIVE="$(find . -maxdepth 1 -type f -iname '*.zip' -print -quit)"
           if [ -z "$ARCHIVE" ]; then
-            echo "No project ZIP found in the repository root."
-            exit 1
+            echo "No project ZIP found in the repository root; skipping archive import."
+            exit 0
           fi
 
           mkdir -p "$RUNNER_TEMP/restaurant-project"
