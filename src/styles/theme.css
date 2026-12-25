@@ -1,0 +1,40 @@
+:root {
+  /* Fresh Street Warm Cream & Olive Palette */
+  --bg-cream: #f7f3ea;
+  --bg-beige: #eee6d5;
+  --bg-surface: #fcfaf4;
+  --bg-warm-stone: #e5dcc9;
+
+  --olive-deep: #1d3121;
+  --olive-primary: #49603c;
+  --olive-muted: #667b57;
+  --olive-tint: #e4eadc;
+
+  --sesame-gold: #b88743;
+  --terracotta-warm: #a85b3b;
+
+  --ink-heading: #19261b;
+  --ink-body: #3c463b;
+  --ink-muted: #6a7265;
+  --ink-on-dark: #f6f1e6;
+
+  --border-subtle: rgba(29, 49, 33, 0.12);
+  --border-strong: rgba(29, 49, 33, 0.24);
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Amiri', 'IBM Plex Sans Arabic', Georgia, serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 12px 34px rgba(29, 49, 33, 0.06);
+  --shadow-card: 0 18px 42px rgba(29, 49, 33, 0.08);
+  --shadow-modal: 0 28px 70px rgba(17, 29, 19, 0.24);
+
+  --container-max: 1240px;
+  --header-height: 78px;
+}
