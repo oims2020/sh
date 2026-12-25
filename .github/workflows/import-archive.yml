@@ -4,8 +4,7 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "al-shabah-restaurant.zip"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,25 +19,28 @@ jobs:
         with:
           ref: main
 
-      - name: Unpack project files
+      - name: Find and unpack project archive
         shell: bash
         run: |
-          if [ ! -f "al-shabah-restaurant.zip" ]; then
-            echo "Archive is not present; nothing to import."
-            exit 0
+          ARCHIVE="$(find . -maxdepth 1 -type f -iname '*.zip' -print -quit)"
+          if [ -z "$ARCHIVE" ]; then
+            echo "No project ZIP found in the repository root."
+            exit 1
           fi
 
           mkdir -p "$RUNNER_TEMP/restaurant-project"
-          unzip -q -o "al-shabah-restaurant.zip" -d "$RUNNER_TEMP/restaurant-project"
+          unzip -q -o "$ARCHIVE" -d "$RUNNER_TEMP/restaurant-project"
 
           PROJECT_DIR="$RUNNER_TEMP/restaurant-project/al-shabah-restaurant"
           if [ ! -d "$PROJECT_DIR/src" ] || [ ! -f "$PROJECT_DIR/package.json" ]; then
             echo "The archive does not contain the expected React project structure."
+            echo "Archive contents:"
+            find "$RUNNER_TEMP/restaurant-project" -maxdepth 3 -type f | head -60
             exit 1
           fi
 
           cp -a "$PROJECT_DIR/." .
-          rm -rf "$RUNNER_TEMP/restaurant-project" "al-shabah-restaurant.zip"
+          rm -rf "$RUNNER_TEMP/restaurant-project" "$ARCHIVE"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
