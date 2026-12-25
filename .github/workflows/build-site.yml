@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: restaurant-site-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-site:
     if: "!contains(github.event.head_commit.message, '[site-built]')"
@@ -21,6 +25,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      - name: Restore the Vite HTML source
+        run: cp index.template.html index.html
 
       - name: Install dependencies
         run: npm ci
